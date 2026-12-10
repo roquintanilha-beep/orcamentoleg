@@ -193,6 +193,17 @@ export const NORMS: NormDef[] = [
     qualifiers: [String.raw`Portaria(?:\s+Interministerial)?(?:\s+STN\/SOF)?\s+${N}163\b`],
     mentions: [String.raw`Portaria(?:\s+Interministerial)?(?:\s+STN\/SOF)?\s+${N}163(?:\/(?:20)?01|,\s+de\s+(?:4 de maio de\s+)?2001)?`],
   },
+  {
+    id: 'port42',
+    short: 'Portaria 42/99',
+    title: 'Portaria MOG nº 42/1999',
+    description: 'Classificação funcional da despesa (funções e subfunções) e estrutura programática.',
+    group: 'infralegal',
+    file: 'portaria_42.json',
+    selfName: 'Portaria',
+    qualifiers: [String.raw`Portaria(?:\s+MOG)?\s+${N}42\b`],
+    mentions: [String.raw`Portaria(?:\s+MOG)?\s+${N}42(?:\/(?:19)?99|,\s+de\s+(?:14 de abril de\s+)?1999)?`],
+  },
 ]
 
 export const DEFAULT_NORM_ID = 'res1'
