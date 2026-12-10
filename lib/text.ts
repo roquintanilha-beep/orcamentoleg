@@ -68,9 +68,19 @@ export function parseQuery(query: string): ParsedQuery {
     return { type: 'number', key: `${numberMatch[1]}${suffix}` }
   }
 
-  const words = n.split(/[^a-z0-9-]+/).filter((t) => t.length >= 2)
+  // Extrai expressões exatas entre aspas ("..." ou “…”)
+  const phrases: string[] = []
+  const remainder = n.replace(/["“]([^"”]+)["”]/g, (_, phrase: string) => {
+    const clean = phrase.replace(/\s+/g, ' ').trim()
+    if (clean.length >= 2) phrases.push(clean)
+    return ' '
+  })
+
+  const words = remainder.split(/[^a-z0-9-]+/).filter((t) => t.length >= 2)
   const meaningful = words.filter((t) => !STOPWORDS.has(t))
-  const terms = meaningful.length > 0 ? meaningful : words
+  const wordTerms = meaningful.length > 0 ? meaningful : words
+
+  const terms = [...phrases, ...wordTerms]
   if (terms.length === 0) return { type: 'empty' }
   return { type: 'text', terms }
 }
