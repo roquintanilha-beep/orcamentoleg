@@ -173,3 +173,4 @@ export function buildNormData(norm: NormDef, raw: RawArticle[]): NormData {
     themes: buildThemes(norm.id, articles),
   }
 }
+export type ResolutionData = NormData & { themeIndex: Record<string, string[]> }
