@@ -41,7 +41,7 @@ export function SiteHeader({ query, onQueryChange }: Props) {
               <h1 className="font-serif text-lg font-semibold tracking-tight">
                 Orçamento<span className="text-primary">LEG</span>
               </h1>
-              <p className="hidden text-xs text-muted-foreground sm:block">Resolução nº 1/2006-CN · CMO</p>
+              <p className="hidden text-xs text-muted-foreground sm:block">Legislação Orçamentária</p>
             </div>
           </div>
 
