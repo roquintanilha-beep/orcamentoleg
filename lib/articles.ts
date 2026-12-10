@@ -43,14 +43,9 @@ const INITIAL_HEADINGS: Record<string, { title?: Heading; chapter?: Heading }> =
   cf88: { title: { label: 'TÍTULO I', title: 'DOS PRINCÍPIOS FUNDAMENTAIS' } },
   lrf: { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÕES PRELIMINARES' } },
   l4320: { title: { label: 'DISPOSIÇÃO PRELIMINAR', title: 'Normas Gerais de Direito Financeiro' } },
-}
-const INITIAL_HEADINGS: Record<string, { title?: Heading; chapter?: Heading }> = {
-  res1: { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÃO PRELIMINAR' } },
-  cf88: { title: { label: 'TÍTULO I', title: 'DOS PRINCÍPIOS FUNDAMENTAIS' } },
-  lrf: { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÕES PRELIMINARES' } },
-  l4320: { title: { label: 'DISPOSIÇÃO PRELIMINAR', title: 'Normas Gerais de Direito Financeiro' } },
   'ldo-2026': { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÕES PRELIMINARES' } },
 }
+
 const HEADING_START = /\n\n(?=(?:TÍTULO|CAPÍTULO|SEÇÃO|SUBSEÇÃO)\s+[IVXLC]+\b)/
 const HEADING_LABEL = /^(TÍTULO|CAPÍTULO|SEÇÃO|SUBSEÇÃO)\s+[IVXLC]+$/
 
@@ -120,39 +115,6 @@ function buildArticles(norm: NormDef, raw: RawArticle[]): Article[] {
       id,
       key,
       label,
-      text: current.body,
-      previous: parsed.slice(0, -1).map((p) => p.body),
-      title,
-      chapter,
-      section,
-      subsection,
-      search: normalize(parsed.map((p) => p.body).join('\n')),
-    })
-
-  let title: Heading | null = INITIAL_HEADINGS[norm.id]?.title ?? null
-  let chapter: Heading | null = INITIAL_HEADINGS[norm.id]?.chapter ?? null
-  let section: Heading | null = null
-  let subsection: Heading | null = null
-  const used = new Set<string>()
-
-  const articles: Omit<Article, 'refs' | 'citedBy'>[] = []
-
-  for (const [id, versions] of grouped) {
-    const parsed = versions.map((v) => splitBody(v.texto))
-    const current = parsed[parsed.length - 1]
-    const key = articleKey(versions[0].artigo, id, used)
-
-    if (key.startsWith('ADCT-')) {
-      title = { label: 'ADCT', title: 'ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS' }
-      chapter = null
-      section = null
-      subsection = null
-    }
-
-    articles.push({
-      id,
-      key,
-      label: versions[0].artigo.replace(/\.$/, '').trim(),
       text: current.body,
       previous: parsed.slice(0, -1).map((p) => p.body),
       title,
