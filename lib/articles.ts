@@ -11,6 +11,7 @@ export type Article = {
   label: string
   text: string
   previous: string[]
+  title: Heading | null
   chapter: Heading | null
   section: Heading | null
   subsection: Heading | null
@@ -19,7 +20,11 @@ export type Article = {
   citedBy: string[]
 }
 
-export type Chapter = Heading & { firstKey: string; count: number }
+export type Chapter = Heading & {
+  level: 'title' | 'chapter'
+  firstKey: string
+  count: number
+}
 
 export type NormTheme = Pick<ThemeDef, 'id' | 'title' | 'description'> & { keys: string[] }
 
@@ -32,9 +37,12 @@ export type NormData = {
 
 export type RawArticle = { id: string; artigo: string; texto: string }
 
-/** Cabeçalho que precede o art. 1º e não consta do JSON de origem. */
-const INITIAL_HEADINGS: Record<string, Heading> = {
-  res1: { label: 'CAPÍTULO I', title: 'DISPOSIÇÃO PRELIMINAR' },
+/** Cabeçalhos que precedem o art. 1º e não constam do JSON de origem. */
+const INITIAL_HEADINGS: Record<string, { title?: Heading; chapter?: Heading }> = {
+  res1: { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÃO PRELIMINAR' } },
+  cf88: { title: { label: 'TÍTULO I', title: 'DOS PRINCÍPIOS FUNDAMENTAIS' } },
+  lrf: { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÕES PRELIMINARES' } },
+  l4320: { title: { label: 'DISPOSIÇÃO PRELIMINAR', title: 'Normas Gerais de Direito Financeiro' } },
 }
 
 const HEADING_START = /\n\n(?=(?:TÍTULO|CAPÍTULO|SEÇÃO|SUBSEÇÃO)\s+[IVXLC]+\b)/
@@ -79,7 +87,8 @@ function buildArticles(norm: NormDef, raw: RawArticle[]): Article[] {
     else grouped.set(item.id, [item])
   }
 
-  let chapter: Heading | null = INITIAL_HEADINGS[norm.id] ?? null
+  let title: Heading | null = INITIAL_HEADINGS[norm.id]?.title ?? null
+  let chapter: Heading | null = INITIAL_HEADINGS[norm.id]?.chapter ?? null
   let section: Heading | null = null
   let subsection: Heading | null = null
   const used = new Set<string>()
@@ -89,13 +98,22 @@ function buildArticles(norm: NormDef, raw: RawArticle[]): Article[] {
   for (const [id, versions] of grouped) {
     const parsed = versions.map((v) => splitBody(v.texto))
     const current = parsed[parsed.length - 1]
+    const key = articleKey(versions[0].artigo, id, used)
+
+    if (key.startsWith('ADCT-')) {
+      title = { label: 'ADCT', title: 'ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS' }
+      chapter = null
+      section = null
+      subsection = null
+    }
 
     articles.push({
       id,
-      key: articleKey(versions[0].artigo, id, used),
+      key,
       label: versions[0].artigo.replace(/\.$/, '').trim(),
       text: current.body,
       previous: parsed.slice(0, -1).map((p) => p.body),
+      title,
       chapter,
       section,
       subsection,
@@ -103,7 +121,12 @@ function buildArticles(norm: NormDef, raw: RawArticle[]): Article[] {
     })
 
     for (const h of current.headings) {
-      if (h.label.startsWith('CAPÍTULO') || h.label.startsWith('TÍTULO')) {
+      if (h.label.startsWith('TÍTULO')) {
+        title = h
+        chapter = null
+        section = null
+        subsection = null
+      } else if (h.label.startsWith('CAPÍTULO')) {
         chapter = h
         section = null
         subsection = null
@@ -133,16 +156,29 @@ function buildArticles(norm: NormDef, raw: RawArticle[]): Article[] {
 }
 
 function buildChapters(articles: Article[]): Chapter[] {
-  const chapters: Chapter[] = []
+  const items: Chapter[] = []
+  let lastTitleKey = ''
+  let lastChapterKey = ''
+
   for (const a of articles) {
-    const last = chapters[chapters.length - 1]
-    if (a.chapter && (!last || last.label !== a.chapter.label || last.title !== a.chapter.title)) {
-      chapters.push({ ...a.chapter, firstKey: a.key, count: 1 })
-    } else if (last) {
-      last.count++
+    if (a.title) {
+      const tKey = `${a.title.label}|${a.title.title}`
+      if (tKey !== lastTitleKey) {
+        items.push({ ...a.title, level: 'title', firstKey: a.key, count: 1 })
+        lastTitleKey = tKey
+        lastChapterKey = ''
+      }
+    }
+
+    if (a.chapter) {
+      const cKey = `${lastTitleKey}|${a.chapter.label}|${a.chapter.title}`
+      if (cKey !== lastChapterKey) {
+        items.push({ ...a.chapter, level: 'chapter', firstKey: a.key, count: 1 })
+        lastChapterKey = cKey
+      }
     }
   }
-  return chapters
+  return items
 }
 
 function keyOrder(key: string): number {
