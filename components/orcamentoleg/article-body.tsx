@@ -52,7 +52,7 @@ function Paragraph({ text }: { text: string }) {
   const leadMatch = text.match(LEAD_LABEL)
   const lead = leadMatch ? leadMatch[1] : ''
   const rest = text.slice(lead.length)
-  const segments = useMemo(() => parseCrossRefs(rest, validKeys), [rest, validKeys])
+  const segments = useMemo(() => parseCrossRefs(rest, { ownNorm: 'res1', ownKeys: validKeys }), [rest, validKeys])
 
   const kind = /^(§|Parágrafo único)/.test(text)
     ? 'paragrafo'
