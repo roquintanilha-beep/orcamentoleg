@@ -19,6 +19,14 @@ type SearchResult = {
   snippet: string
 }
 
+function getArticleHash(item: SearchResult) {
+  const match = item.artigo.match(/Art\.\s*(\d+(?:-[A-Z])?)/i)
+  const num = match ? match[1] : item.id.replace(/^(?:art|adct)-/i, '')
+  const isAdct =
+    item.normId === 'cf88' && (/ADCT/i.test(item.artigo) || /adct/i.test(item.id))
+  return `art-${isAdct ? `ADCT-${num}` : num}`
+}
+
 export function NormSelector({
   norms,
   currentId,
@@ -55,6 +63,19 @@ export function NormSelector({
     setQuery('')
     setResults(null)
     setTotal(0)
+  }
+
+  function handleResultClick(item: SearchResult) {
+    const hash = getArticleHash(item)
+    clearSearch()
+
+    if (item.normId === currentId) {
+      setTimeout(() => {
+        const el =
+          document.getElementById(hash) ?? document.getElementById(item.id)
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 60)
+    }
   }
 
   return (
@@ -142,23 +163,26 @@ export function NormSelector({
 
             {results.length > 0 && (
               <ul className="divide-y">
-                {results.map((item, idx) => (
-                  <li key={`${item.normId}-${item.id}-${idx}`} className="py-2 first:pt-0 last:pb-0">
-                    <Link
-                      href={`/?norma=${item.normId}`}
-                      onClick={clearSearch}
-                      className="block rounded-md p-1.5 transition-colors hover:bg-accent"
-                    >
-                      <div className="mb-1 flex items-center gap-2">
-                        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">
-                          {item.normShort}
-                        </span>
-                        <span className="text-xs font-semibold text-foreground">{item.artigo}</span>
-                      </div>
-                      <p className="line-clamp-2 text-xs text-muted-foreground">{item.snippet}</p>
-                    </Link>
-                  </li>
-                ))}
+                {results.map((item, idx) => {
+                  const hash = getArticleHash(item)
+                  return (
+                    <li key={`${item.normId}-${item.id}-${idx}`} className="py-2 first:pt-0 last:pb-0">
+                      <Link
+                        href={`/?norma=${item.normId}#${hash}`}
+                        onClick={() => handleResultClick(item)}
+                        className="block rounded-md p-1.5 transition-colors hover:bg-accent"
+                      >
+                        <div className="mb-1 flex items-center gap-2">
+                          <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">
+                            {item.normShort}
+                          </span>
+                          <span className="text-xs font-semibold text-foreground">{item.artigo}</span>
+                        </div>
+                        <p className="line-clamp-2 text-xs text-muted-foreground">{item.snippet}</p>
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             )}
           </div>
