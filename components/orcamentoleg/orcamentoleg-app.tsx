@@ -17,7 +17,7 @@ import { ThemeIndex } from './theme-index'
 type Tab = 'artigos' | 'indice'
 
 export function OrcaMaisApp({ data }: { data: ResolutionData }) {
-  const { articles, chapters, themeIndex } = data
+  const { articles, chapters, themeIndex, themes } = data
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<Tab>('artigos')
   const [themeId, setThemeId] = useState<string | null>(null)
