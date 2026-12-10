@@ -3,9 +3,8 @@
 import { SearchX, X } from 'lucide-react'
 import { Fragment, useCallback, useDeferredValue, useMemo, useState } from 'react'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
-import type { Article, ResolutionData } from '@/lib/articles'
+import type { Article, NormTheme, ResolutionData } from '@/lib/articles'
 import { containsWordPrefix, parseQuery } from '@/lib/text'
-import { THEMES } from '@/lib/themes'
 import { cn } from '@/lib/utils'
 import { ArticleCard } from './article-card'
 import { ChapterNav, toTitleCase } from './chapter-nav'
@@ -17,7 +16,7 @@ import { ThemeIndex } from './theme-index'
 type Tab = 'artigos' | 'indice'
 
 export function OrcaMaisApp({ data }: { data: ResolutionData }) {
-  const { articles, chapters, themeIndex, themes } = data
+  const { articles, chapters, themeIndex, themes = [] } = data
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<Tab>('artigos')
   const [themeId, setThemeId] = useState<string | null>(null)
@@ -79,7 +78,7 @@ export function OrcaMaisApp({ data }: { data: ResolutionData }) {
     window.scrollTo({ top: 0 })
   }
 
-  const theme = THEMES.find((t) => t.id === themeId)
+  const theme = themes.find((t) => t.id === themeId)
   const showStructure = parsed.type === 'empty' && !themeId
 
   return (
@@ -96,7 +95,7 @@ export function OrcaMaisApp({ data }: { data: ResolutionData }) {
 
           <main className="min-w-0">
             <TabsContent value="artigos" className="flex flex-col gap-5">
-              <ThemeChips activeId={themeId} onSelect={selectTheme} />
+              <ThemeChips themes={themes} activeId={themeId} onSelect={selectTheme} />
 
               <StatusLine
                 count={primary.length}
@@ -132,13 +131,13 @@ export function OrcaMaisApp({ data }: { data: ResolutionData }) {
             </TabsContent>
 
             <TabsContent value="indice">
-              <ThemeIndex themeIndex={themeIndex} onSelect={selectTheme} />
+              <ThemeIndex themes={themes} themeIndex={themeIndex} onSelect={selectTheme} />
             </TabsContent>
           </main>
         </div>
 
         <footer className="border-t py-6 text-center text-xs text-muted-foreground">
-          OrçaMais · Texto da Resolução nº 1/2006-CN para consulta. Confira sempre a publicação oficial.
+          OrçamentoLeg · Legislação orçamentária para consulta. Confira sempre a publicação oficial.
         </footer>
       </Tabs>
 
@@ -154,7 +153,17 @@ export function OrcaMaisApp({ data }: { data: ResolutionData }) {
   )
 }
 
-function ThemeChips({ activeId, onSelect }: { activeId: string | null; onSelect: (id: string | null) => void }) {
+function ThemeChips({
+  themes,
+  activeId,
+  onSelect,
+}: {
+  themes: NormTheme[]
+  activeId: string | null
+  onSelect: (id: string | null) => void
+}) {
+  if (themes.length === 0) return null
+
   const chip = (active: boolean) =>
     cn(
       'shrink-0 rounded-full border px-3 py-1 text-sm transition-colors',
@@ -171,7 +180,7 @@ function ThemeChips({ activeId, onSelect }: { activeId: string | null; onSelect:
       <button type="button" aria-pressed={!activeId} className={chip(!activeId)} onClick={() => onSelect(null)}>
         Todos
       </button>
-      {THEMES.map((t) => (
+      {themes.map((t) => (
         <button
           key={t.id}
           type="button"
