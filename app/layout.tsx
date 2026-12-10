@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const sourceSerif = Source_Serif_4({ subsets: ['latin'], variable: '--font-source-serif' })
 
 export const metadata: Metadata = {
-  title: 'OrçaMais — Resolução nº 1/2006-CN (CMO)',
+  title: 'OrçamentoLEG — Resolução nº 1/2006-CN (CMO)',
   description:
     'Consulta rápida da Resolução nº 1/2006-CN, que rege a Comissão Mista de Planos, Orçamentos Públicos e Fiscalização (CMO): busca, remissões cruzadas e índice temático.',
   generator: 'v0.app',
