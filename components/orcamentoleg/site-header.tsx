@@ -39,7 +39,7 @@ export function SiteHeader({ query, onQueryChange }: Props) {
             </span>
             <div className="leading-tight">
               <h1 className="font-serif text-lg font-semibold tracking-tight">
-                Orcamento<span className="text-primary">Leg</span>
+                Orçamento<span className="text-primary">LEG</span>
               </h1>
               <p className="hidden text-xs text-muted-foreground sm:block">Resolução nº 1/2006-CN · CMO</p>
             </div>
