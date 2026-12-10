@@ -112,7 +112,7 @@ export function parseCrossRefs(text: string, { ownNorm, ownKeys }: ParseOptions)
       const tStart = tok.index ?? 0
       pushText(numbers.slice(local, tStart))
       const key = toKey(tok[0])
-      if (norm !== ownNorm || ownKeys.has(key)) segments.push({ type: 'ref', text: tok[0], key, norm })
+      if (norm !== ownNorm || ownKeys?.has(key)) segments.push({ type: 'ref', text: tok[0], key, norm })
       else pushText(tok[0])
       local = tStart + tok[0].length
     }
