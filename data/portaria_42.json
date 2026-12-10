@@ -1,0 +1,37 @@
+[
+  {
+    "id": "art-1",
+    "artigo": "Art. 1",
+    "texto": "Art. 1o  As funções a que se refere o art. 2o, inciso I,   da Lei no 4.320, de 17 de março de 1964, discriminadas no Anexo 5 da mesma Lei, e alterações posteriores, passam a ser as constantes do Anexo que acompanha esta Portaria.\n\n§ 1o  Como função, deve entender-se o maior nível de agregação das diversas áreas de despesa que competem ao setor público.\n\n§ 2o  A função “Encargos Especiais” engloba as despesas em relação às quais não se possa associar um bem ou serviço a ser gerado no processo produtivo corrente, tais como: dívidas,  ressarcimentos, indenizações e outras afins, representando, portanto, uma  agregação neutra.\n\n§ 3o  A subfunção representa uma partição da função, visando a agregar determinado subconjunto de despesa do setor público.\n\n§ 4o  As subfunções poderão ser combinadas com funções diferentes daquelas a que estejam vinculadas, na forma do Anexo a esta Portaria."
+  },
+  {
+    "id": "art-2",
+    "artigo": "Art. 2",
+    "texto": "Art. 2o  Para os efeitos da presente Portaria, entendem-se por:\n\na) Programa, o instrumento de organização da ação governamental visando à concretização dos objetivos pretendidos, sendo mensurado por  indicadores estabelecidos no plano plurianual;\n\nb) Projeto, um instrumento de programação para alcançar o objetivo de um programa, envolvendo um conjunto de operações, limitadas no tempo, das quais resulta um produto que concorre para a  expansão ou o aperfeiçoamento da ação de governo;\n\n2\n\nc) Atividade, um instrumento de programação para alcançar o objetivo de um programa, envolvendo um conjunto de operações que se realizam de  modo  contínuo e permanente, das quais resulta um produto necessário à manutenção da ação de governo;\n\nd) Operações Especiais, as despesas que não contribuem para a manutenção das ações de governo, das quais não resulta um produto, e não geram contraprestação direta sob a forma de bens ou serviços."
+  },
+  {
+    "id": "art-3",
+    "artigo": "Art. 3",
+    "texto": "Art. 3o  A União, os Estados, o Distrito Federal e os Municípios estabelecerão, em atos próprios, suas estruturas de programas, códigos e identificação, respeitados os conceitos e determinações desta Portaria."
+  },
+  {
+    "id": "art-4",
+    "artigo": "Art. 4",
+    "texto": "Art. 4o  Nas leis orçamentárias e nos balanços, as ações  serão identificadas  em termos de funções, subfunções,  programas, projetos, atividades e operações especiais.\n\nParágrafo único.  No caso da função “Encargos Especiais”, os programas corresponderão a um código vazio,  do tipo “0000”."
+  },
+  {
+    "id": "art-5",
+    "artigo": "Art. 5",
+    "texto": "Art. 5o  A dotação global denominada “Reserva de Contingência”, permitida para a União no art.91 do Decreto-Lei no 200, de 25 de fevereiro de 1967, ou em atos das demais esferas de Governo, a ser utilizada como fonte de recursos para abertura de créditos adicionais e  sob coordenação do órgão responsável pela sua destinação, será identificada por código definido pelos diversos níveis de governo."
+  },
+  {
+    "id": "art-6",
+    "artigo": "Art. 6",
+    "texto": "Art. 6o  O disposto nesta Portaria se aplica aos orçamentos da União, dos Estados e do Distrito Federal  para o exercício financeiro de 2000 e seguintes, e aos Municípios a partir do exercício financeiro de 2002, revogando-se a Portaria no 117, de 12 de novembro de 1998, do ex-Ministro do Planejamento e Orçamento, e demais disposições em contrário."
+  },
+  {
+    "id": "art-7",
+    "artigo": "Art. 7",
+    "texto": "Art. 7o  Esta Portaria entra em vigor na data de sua publicação."
+  }
+]
