@@ -45,7 +45,7 @@ const INITIAL_HEADINGS: Record<string, { title?: Heading; chapter?: Heading }> =
   l4320: { title: { label: 'DISPOSIÇÃO PRELIMINAR', title: 'Normas Gerais de Direito Financeiro' } },
   'ldo-2026': { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÕES PRELIMINARES' } },
   lc210: { chapter: { label: 'CAPÍTULO I', title: 'DISPOSIÇÕES PRELIMINARES' } },
-  lc200: { chapter: { label: 'REGIME FISCAL SUSTENTÁVEL', title: 'Disposições Gerais' } },
+  lc200: { chapter: { label: 'CAPÍTULO I', title: 'Disposições Gerais' } },
   l10180: { title: { label: 'TÍTULO I', title: 'DOS SISTEMAS' } },
   dec93872: { title: { label: 'TÍTULO I', title: 'DA UNIFICAÇÃO DOS RECURSOS DE CAIXA DO TESOURO NACIONAL' } },
 }
