@@ -298,7 +298,3 @@ export const THEMES_BY_NORM: Record<string, ThemeDef[]> = {
     },
   ],
 }
-/** Índices temáticos por norma. Normas sem entrada exibem o índice vazio. */
-export const THEMES_BY_NORM: Record<string, ThemeDef[]> = {
-  res1: THEMES,
-}
