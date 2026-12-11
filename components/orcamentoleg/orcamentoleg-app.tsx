@@ -1,7 +1,8 @@
 'use client'
 
 import { SearchX, X } from 'lucide-react'
-import { Fragment, useCallback, useDeferredValue, useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { Fragment, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
 import type { Article, NormTheme, ResolutionData } from '@/lib/articles'
 import { containsWordPrefix, parseQuery } from '@/lib/text'
@@ -15,9 +16,21 @@ import { ThemeIndex } from './theme-index'
 
 type Tab = 'artigos' | 'indice'
 
+function DestaqueSync({ onChange }: { onChange: (value: string) => void }) {
+  const searchParams = useSearchParams()
+  const destaque = searchParams.get('destaque') ?? ''
+
+  useEffect(() => {
+    onChange(destaque)
+  }, [destaque, onChange])
+
+  return null
+}
+
 export function OrcaMaisApp({ data }: { data: ResolutionData }) {
   const { articles, chapters, themeIndex, themes = [] } = data
   const [query, setQuery] = useState('')
+  const [destaque, setDestaque] = useState('')
   const [tab, setTab] = useState<Tab>('artigos')
   const [themeId, setThemeId] = useState<string | null>(null)
   const [stack, setStack] = useState<string[]>([])
@@ -27,7 +40,13 @@ export function OrcaMaisApp({ data }: { data: ResolutionData }) {
   const articlesByKey = useMemo(() => new Map(articles.map((a) => [a.key, a])), [articles])
   const validKeys = useMemo(() => new Set(articles.map((a) => a.key)), [articles])
   const parsed = useMemo(() => parseQuery(deferredQuery), [deferredQuery])
-  const terms = parsed.type === 'text' ? parsed.terms : []
+  const parsedDestaque = useMemo(() => parseQuery(destaque), [destaque])
+
+  const terms = useMemo(() => {
+    if (parsed.type === 'text') return parsed.terms
+    if (parsedDestaque.type === 'text') return parsedDestaque.terms
+    return []
+  }, [parsed, parsedDestaque])
 
   const { primary, related } = useMemo(() => {
     let pool: Article[] = articles
@@ -83,6 +102,10 @@ export function OrcaMaisApp({ data }: { data: ResolutionData }) {
 
   return (
     <ReaderContext.Provider value={ctx}>
+      <Suspense fallback={null}>
+        <DestaqueSync onChange={setDestaque} />
+      </Suspense>
+
       <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="min-h-dvh gap-0">
         <SiteHeader query={query} onQueryChange={handleQueryChange} />
 
