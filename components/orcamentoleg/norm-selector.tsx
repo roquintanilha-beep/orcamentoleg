@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { BookOpen, Loader2, Search, X } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronUp, Loader2, Search, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export type NormOption = {
@@ -36,15 +36,18 @@ export function NormSelector({
 }) {
   const current = norms.find((n) => n.id === currentId) ?? norms[0]
   const [query, setQuery] = useState('')
+  const [lastQuery, setLastQuery] = useState('')
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState<SearchResult[] | null>(null)
   const [total, setTotal] = useState(0)
+  const [open, setOpen] = useState(false)
 
   async function handleSearch(e: React.FormEvent) {
     e.preventDefault()
     const trimmed = query.trim()
     if (trimmed.length < 2) {
       setResults(null)
+      setOpen(false)
       return
     }
 
@@ -54,6 +57,8 @@ export function NormSelector({
       const data = await res.json()
       setResults(data.results ?? [])
       setTotal(data.total ?? 0)
+      setLastQuery(trimmed)
+      setOpen(true)
     } finally {
       setLoading(false)
     }
@@ -61,13 +66,15 @@ export function NormSelector({
 
   function clearSearch() {
     setQuery('')
+    setLastQuery('')
     setResults(null)
     setTotal(0)
+    setOpen(false)
   }
 
   function handleResultClick(item: SearchResult) {
     const hash = getArticleHash(item)
-    clearSearch()
+    setOpen(false)
 
     if (item.normId === currentId) {
       setTimeout(() => {
@@ -92,7 +99,7 @@ export function NormSelector({
               <Link
                 key={norm.id}
                 href={`/?norma=${norm.id}`}
-                onClick={clearSearch}
+                onClick={() => setOpen(false)}
                 className={cn(
                   'shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors',
                   active
@@ -144,7 +151,27 @@ export function NormSelector({
           </form>
         </div>
 
-        {results !== null && (
+        {results !== null && !open && (
+          <div className="flex items-center justify-between rounded-md border bg-background px-3 py-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="flex items-center gap-1.5 font-medium text-primary hover:underline"
+            >
+              <ChevronDown className="h-3.5 w-3.5" />
+              Mostrar {total} resultado(s) para {lastQuery}
+            </button>
+            <button
+              type="button"
+              onClick={clearSearch}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              Limpar
+            </button>
+          </div>
+        )}
+
+        {results !== null && open && (
           <div className="max-h-96 overflow-y-auto rounded-lg border bg-background p-3 shadow-sm">
             <div className="mb-2 flex items-center justify-between border-b pb-2">
               <span className="text-xs font-medium text-foreground">
@@ -152,23 +179,36 @@ export function NormSelector({
                   ? 'Nenhum resultado encontrado nas normas carregadas.'
                   : `${total} resultado(s) encontrado(s)${total > 50 ? ' (mostrando os 50 primeiros)' : ''}`}
               </span>
-              <button
-                type="button"
-                onClick={clearSearch}
-                className="text-xs text-muted-foreground hover:text-foreground"
-              >
-                Fechar
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                >
+                  <ChevronUp className="h-3.5 w-3.5" />
+                  Recolher
+                </button>
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  className="text-xs text-muted-foreground hover:text-foreground"
+                >
+                  Limpar
+                </button>
+              </div>
             </div>
 
             {results.length > 0 && (
               <ul className="divide-y">
                 {results.map((item, idx) => {
                   const hash = getArticleHash(item)
+                  const destaqueParam = lastQuery
+                    ? `&destaque=${encodeURIComponent(lastQuery)}`
+                    : ''
                   return (
                     <li key={`${item.normId}-${item.id}-${idx}`} className="py-2 first:pt-0 last:pb-0">
                       <Link
-                        href={`/?norma=${item.normId}#${hash}`}
+                        href={`/?norma=${item.normId}${destaqueParam}#${hash}`}
                         onClick={() => handleResultClick(item)}
                         className="block rounded-md p-1.5 transition-colors hover:bg-accent"
                       >
